@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jared Olmsted — Program Leadership &amp; Music Archive</title>
+  <meta name="description" content="Director of Program Management with 15+ years delivering complex enterprise, mobile, and digital products—grounded in the collaborative craft of Courtship Ritual." />
+
+  <!-- Google Fonts: Instrument Serif, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: '#F8F7F4',
+            paperAlt: '#F0EEE8',
+            ink: '#141413',
+            slateMuted: '#5C5B57',
+            terracotta: '#B5482E',
+            vinyl: '#0F1012',
+            vinylCard: '#16171B',
+            vinylBorder: '#282A30',
+            cream: '#EAE8E1',
+            amberGold: '#C8A258',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-a: #F8F7F4;
+      --ink-a: #141413;
+      --accent-a: #B5482E;
+      --bg-b: #0F1012;
+      --ink-b: #EAE8E1;
+      --accent-b: #C8A258;
+    }
+
+    body {
+      background-color: var(--bg-a);
+      color: var(--ink-a);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Editorial Grain Overlay for B-Side */
+    .b-side-grain {
+      position: relative;
+    }
+    .b-side-grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(#EAE8E1 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+    }
+
+    /* Hairline editorial rules */
+    .hairline-light {
+      border-color: rgba(20, 20, 19, 0.12);
+    }
+    .hairline-dark {
+      border-color: rgba(234, 232, 225, 0.14);
+    }
+
+    /* Sticky Dynamic Navbar */
+    #main-nav {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+    }
+    #main-nav.nav-light {
+      background-color: rgba(248, 247, 244, 0.92);
+      border-bottom: 1px solid rgba(20, 20, 19, 0.1);
+      color: #141413;
+    }
+    #main-nav.nav-dark {
+      background-color: rgba(15, 16, 18, 0.92);
+      border-bottom: 1px solid rgba(234, 232, 225, 0.12);
+      color: #EAE8E1;
+    }
+
+    /* Active nav link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background-color: currentColor;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Vinyl groove decoration */
+    .vinyl-disc {
+      background: repeating-radial-gradient(
+        circle at center,
+        #1A1B20 0px,
+        #1A1B20 3px,
+        #101114 4px,
+        #101114 7px
+      );
+    }
+
+    /* Accordion transition */
+    .exp-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+    .exp-card.open .exp-details {
+      max-height: 520px;
+      opacity: 1;
+    }
+    .exp-card .exp-chevron {
+      transition: transform 0.3s ease;
+    }
+    .exp-card.open .exp-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Focus rings for accessibility */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #B5482E;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="selection:bg-terracotta selection:text-paper">
+
+  <!-- =====================================================================
+       STICKY DYNAMIC NAVIGATION BAR
+       ===================================================================== -->
+  <header id="main-nav" class="nav-light fixed top-0 inset-x-0 z-50 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <a href="#hero" class="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase font-medium flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-terracotta transition-colors duration-300" id="nav-dot"></span>
+        <span>JARED OLMSTED</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-xs tracking-wider uppercase font-mono">
+        <a href="#practice" class="nav-link opacity-75 hover:opacity-100 transition-opacity" data-section="practice">Practice</a>
+        <a href="#experience" class="nav-link opacity-75 hover:opacity-100 transition-opacity" data-section="experience">Experience</a>
+        <a href="#music" class="nav-link opacity-75 hover:opacity-100 transition-opacity" data-section="music">B-Side: Music</a>
+        <a href="#contact" class="nav-link opacity-75 hover:opacity-100 transition-opacity" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Flip to B-Side / A-Side Toggle + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button id="flip-side-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-current/25 font-mono text-[11px] uppercase tracking-wider hover:border-current transition-all">
+          <span id="flip-side-label">Flip to B-Side</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg border border-current/20" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-current/10 px-6 py-4 space-y-3 font-mono text-xs uppercase tracking-wider">
+      <a href="#practice" class="block py-1.5 opacity-80 hover:opacity-100 mobile-nav-link">Practice</a>
+      <a href="#experience" class="block py-1.5 opacity-80 hover:opacity-100 mobile-nav-link">Experience</a>
+      <a href="#music" class="block py-1.5 opacity-80 hover:opacity-100 mobile-nav-link">B-Side: Music</a>
+      <a href="#contact" class="block py-1.5 opacity-80 hover:opacity-100 mobile-nav-link">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         A-SIDE: HERO SECTION (LIGHT EDITORIAL)
+         ===================================================================== -->
+    <section id="hero" class="pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-wrap items-center gap-3 mb-7">
+          <span class="inline-block w-8 h-px bg-terracotta"></span>
+          <p class="font-mono text-[11px] sm:text-xs tracking-[0.18em] uppercase text-slateMuted">
+            NEW YORK METRO AREA &bull; DIRECTOR OF PROGRAM MANAGEMENT &bull; 15+ YEARS
+          </p>
+        </div>
+
+        <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[6.25rem] leading-[0.95] tracking-tight text-ink mb-8">
+          Jared Olmsted
+        </h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8">
+            <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-ink/85 font-light max-w-3xl">
+              Seasoned Program Management leader with 15+ years delivering complex enterprise, mobile, and digital products&mdash;bringing a <span class="text-ink font-normal">360&deg; perspective</span> that bridges disciplined enterprise delivery with creative production.
+            </p>
+          </div>
+          <div class="lg:col-span-4 lg:text-right space-y-1">
+            <p class="font-mono text-xs text-ink uppercase tracking-widest">Side A &mdash; Program Leadership</p>
+            <p class="font-mono text-xs text-slateMuted uppercase tracking-widest">Side B &mdash; Courtship Ritual</p>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="mt-10 pt-8 border-t hairline-light flex flex-wrap items-center gap-4">
+          <a href="#experience" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-paper text-sm font-medium hover:bg-terracotta transition-colors">
+            <span>Explore Experience</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+
+          <a href="#music" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-ink/25 text-ink text-sm font-medium hover:border-ink hover:bg-ink/5 transition-colors">
+            <span>Jump to B-Side</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-ink/10">Music</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/jaredolmsted/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 text-sm font-mono text-slateMuted hover:text-terracotta transition-colors ml-auto sm:ml-0">
+            <span>Connect on LinkedIn</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         A-SIDE: CORE PRACTICE & PHILOSOPHY
+         ===================================================================== -->
+    <section id="practice" class="py-20 sm:py-24 px-5 sm:px-8 border-t hairline-light bg-paperAlt/55">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start reveal">
+          <div class="lg:col-span-4">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-terracotta mb-3">01 / Practice &amp; Philosophy</p>
+            <h2 class="font-serif text-4xl sm:text-5xl leading-tight text-ink">
+              Disciplined Delivery, Creative Depth
+            </h2>
+            <p class="font-mono text-xs text-slateMuted mt-4 leading-relaxed">
+              PROGRAM GOVERNANCE &bull; CALARTS CRITICAL THEORY &bull; ENSEMBLE LEADERSHIP
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-6 text-base sm:text-lg leading-relaxed text-ink/85 font-light">
+            <p>
+              Great program leadership is never just spreadsheets and status decks. My practice was shaped by studying Critical Theory at the <strong class="font-medium text-ink">California Institute of the Arts (CalArts)</strong>, leading enterprise software and mobile delivery for over 15 years, and writing and producing independent records in Brooklyn.
+            </p>
+            <p>
+              Those worlds reinforce one another directly: independent music production and critical inquiry sharpen <span class="text-ink font-normal">creative problem-solving, calm under pressure, and ensemble leadership</span>&mdash;helping engineering, design, and executive stakeholders stay aligned and ship ambitious work on schedule.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-Column Practice Pillars -->
+        <div class="mt-16 pt-14 border-t hairline-light reveal">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <article class="p-6 rounded-2xl bg-paper border hairline-light hover:border-ink/30 transition-colors flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-terracotta">01</span>
+                <h3 class="font-serif text-2xl text-ink mt-3 mb-3 leading-snug">Program Governance</h3>
+                <p class="text-sm leading-relaxed text-slateMuted">
+                  Scaling PM practices, mentoring program managers, and establishing clear multi-workstream cadences and risk management.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline-light font-mono text-[11px] text-ink/60 uppercase tracking-wider">
+                Practice Leadership
+              </div>
+            </article>
+
+            <article class="p-6 rounded-2xl bg-paper border hairline-light hover:border-ink/30 transition-colors flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-terracotta">02</span>
+                <h3 class="font-serif text-2xl text-ink mt-3 mb-3 leading-snug">Cross-Functional Delivery</h3>
+                <p class="text-sm leading-relaxed text-slateMuted">
+                  Leading multidisciplinary engineering, product, and design teams from vision sprints through enterprise production launches.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline-light font-mono text-[11px] text-ink/60 uppercase tracking-wider">
+                Discovery to Ship
+              </div>
+            </article>
+
+            <article class="p-6 rounded-2xl bg-paper border hairline-light hover:border-ink/30 transition-colors flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-terracotta">03</span>
+                <h3 class="font-serif text-2xl text-ink mt-3 mb-3 leading-snug">Stakeholder Alignment</h3>
+                <p class="text-sm leading-relaxed text-slateMuted">
+                  Translating technical complexity into clear executive decisions across Fortune 500, healthcare, energy, and automotive partners.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline-light font-mono text-[11px] text-ink/60 uppercase tracking-wider">
+                Executive Clarity
+              </div>
+            </article>
+
+            <article class="p-6 rounded-2xl bg-paper border hairline-light hover:border-ink/30 transition-colors flex flex-col justify-between">
+              <div>
+                <span class="font-mono text-xs text-terracotta">04</span>
+                <h3 class="font-serif text-2xl text-ink mt-3 mb-3 leading-snug">Agile &amp; Product Ops</h3>
+                <p class="text-sm leading-relaxed text-slateMuted">
+                  Building repeatable, human-centered delivery rhythms that keep teams calm under pressure and focused on outcomes.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t hairline-light font-mono text-[11px] text-ink/60 uppercase tracking-wider">
+                Sustainable Pace
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         A-SIDE: INTERACTIVE EXPERIENCE SECTION
+         ===================================================================== -->
+    <section id="experience" class="py-20 sm:py-28 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="reveal">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-terracotta mb-2">02 / Career History</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink">Selected Experience</h2>
+          </div>
+
+          <!-- Interactive Focus Area Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter experience by focus area">
+            <button type="button" class="exp-filter active px-3.5 py-1.5 rounded-full font-mono text-xs border border-ink bg-ink text-paper transition-colors" data-filter="all">
+              All
+            </button>
+            <button type="button" class="exp-filter px-3.5 py-1.5 rounded-full font-mono text-xs border border-ink/20 text-ink/75 hover:border-ink transition-colors" data-filter="enterprise">
+              Enterprise &amp; Mobile
+            </button>
+            <button type="button" class="exp-filter px-3.5 py-1.5 rounded-full font-mono text-xs border border-ink/20 text-ink/75 hover:border-ink transition-colors" data-filter="health">
+              Digital &amp; Health
+            </button>
+            <button type="button" class="exp-filter px-3.5 py-1.5 rounded-full font-mono text-xs border border-ink/20 text-ink/75 hover:border-ink transition-colors" data-filter="agency">
+              Agency &amp; Brand
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4" id="experience-list">
+          <!-- Role 1: Very Good Ventures -->
+          <article class="exp-card open rounded-2xl border hairline-light bg-paper hover:border-ink/30 transition-colors" data-category="enterprise">
+            <button type="button" class="exp-toggle w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" aria-expanded="true">
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-1.5">
+                  <span class="font-mono text-xs uppercase tracking-wider text-terracotta">Practice Leadership</span>
+                  <span class="text-ink/25">&bull;</span>
+                  <span class="font-mono text-xs text-slateMuted">Enterprise &amp; Mobile</span>
+                </div>
+                <h3 class="font-serif text-3xl text-ink">Very Good Ventures</h3>
+                <p class="text-sm sm:text-base font-medium text-ink/80 mt-0.5">Director of Program Management</p>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-center">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slateMuted hidden sm:inline">Details</span>
+                <span class="w-8 h-8 rounded-full border hairline-light flex items-center justify-center">
+                  <svg class="exp-chevron w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="exp-details px-6 sm:px-8">
+              <div class="pb-7 pt-2 border-t hairline-light">
+                <ul class="space-y-3 text-sm sm:text-base text-slateMuted leading-relaxed list-disc pl-5 mt-4">
+                  <li>Oversees the program management practice and mentors Program Managers across the organization, raising delivery standards and operational consistency.</li>
+                  <li>Leads flagship enterprise client programs and multi-workstream software execution for major accounts including <strong class="text-ink font-medium">Toyota OneTech</strong> and <strong class="text-ink font-medium">McAfee</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 2: ustwo -->
+          <article class="exp-card open rounded-2xl border hairline-light bg-paper hover:border-ink/30 transition-colors" data-category="enterprise health">
+            <button type="button" class="exp-toggle w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" aria-expanded="true">
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-1.5">
+                  <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Digital Product Studio</span>
+                  <span class="text-ink/25">&bull;</span>
+                  <span class="font-mono text-xs text-slateMuted">Enterprise &amp; Mobile / Digital &amp; Health</span>
+                </div>
+                <h3 class="font-serif text-3xl text-ink">ustwo</h3>
+                <p class="text-sm sm:text-base font-medium text-ink/80 mt-0.5">Delivery Lead</p>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-center">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slateMuted hidden sm:inline">Details</span>
+                <span class="w-8 h-8 rounded-full border hairline-light flex items-center justify-center">
+                  <svg class="exp-chevron w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="exp-details px-6 sm:px-8">
+              <div class="pb-7 pt-2 border-t hairline-light">
+                <ul class="space-y-3 text-sm sm:text-base text-slateMuted leading-relaxed list-disc pl-5 mt-4">
+                  <li>Led multidisciplinary product teams through end-to-end mobile product delivery and rapid design vision sprints.</li>
+                  <li>Delivered high-impact engagements across healthcare, energy, and AI for <strong class="text-ink font-medium">Eli Lilly</strong>, <strong class="text-ink font-medium">ConvaTec</strong>, <strong class="text-ink font-medium">National Grid</strong>, and <strong class="text-ink font-medium">Alltold AI</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 3: DDB Health -->
+          <article class="exp-card rounded-2xl border hairline-light bg-paper hover:border-ink/30 transition-colors" data-category="health">
+            <button type="button" class="exp-toggle w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" aria-expanded="false">
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-1.5">
+                  <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Healthcare &amp; Pharma</span>
+                  <span class="text-ink/25">&bull;</span>
+                  <span class="font-mono text-xs text-slateMuted">Digital &amp; Health</span>
+                </div>
+                <h3 class="font-serif text-3xl text-ink">DDB Health</h3>
+                <p class="text-sm sm:text-base font-medium text-ink/80 mt-0.5">Senior Project Manager</p>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-center">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slateMuted hidden sm:inline">Details</span>
+                <span class="w-8 h-8 rounded-full border hairline-light flex items-center justify-center">
+                  <svg class="exp-chevron w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="exp-details px-6 sm:px-8">
+              <div class="pb-7 pt-2 border-t hairline-light">
+                <ul class="space-y-3 text-sm sm:text-base text-slateMuted leading-relaxed list-disc pl-5 mt-4">
+                  <li>Directed complex healthcare and pharmaceutical digital initiatives, navigating regulated medical-legal review workflows and cross-functional agency delivery.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 4: Razorfish & AKQA -->
+          <article class="exp-card rounded-2xl border hairline-light bg-paper hover:border-ink/30 transition-colors" data-category="agency">
+            <button type="button" class="exp-toggle w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" aria-expanded="false">
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-1.5">
+                  <span class="font-mono text-xs uppercase tracking-wider text-slateMuted">Global Digital Agencies</span>
+                  <span class="text-ink/25">&bull;</span>
+                  <span class="font-mono text-xs text-slateMuted">Agency &amp; Brand</span>
+                </div>
+                <h3 class="font-serif text-3xl text-ink">Razorfish &amp; AKQA</h3>
+                <p class="text-sm sm:text-base font-medium text-ink/80 mt-0.5">Project Management / Digital Production</p>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-center">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slateMuted hidden sm:inline">Details</span>
+                <span class="w-8 h-8 rounded-full border hairline-light flex items-center justify-center">
+                  <svg class="exp-chevron w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="exp-details px-6 sm:px-8">
+              <div class="pb-7 pt-2 border-t hairline-light">
+                <ul class="space-y-3 text-sm sm:text-base text-slateMuted leading-relaxed list-disc pl-5 mt-4">
+                  <li>Produced and delivered integrated digital campaigns and brand experiences for global clients including <strong class="text-ink font-medium">Dove</strong>, <strong class="text-ink font-medium">YouTube B2B</strong>, and <strong class="text-ink font-medium">evian</strong> water.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Education & Selected Client Roster -->
+        <div class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-4 p-7 rounded-2xl bg-paperAlt border hairline-light flex flex-col justify-between">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-terracotta mb-3">Education</p>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ink leading-snug">
+                School of Critical Theory
+              </h3>
+              <p class="text-sm text-ink/80 mt-1.5 font-medium">California Institute of the Arts (CalArts)</p>
+            </div>
+            <p class="font-mono text-[11px] text-ink/60 mt-6 pt-4 border-t hairline-light">
+              VALENCIA, CA &bull; INTERDISCIPLINARY INQUIRY &amp; CRITICAL PRACTICE
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 p-7 rounded-2xl bg-paper border hairline-light">
+            <div class="flex items-center justify-between mb-5">
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-terracotta">Selected Client Roster</p>
+              <span class="font-mono text-[11px] text-slateMuted">Enterprise &bull; Health &bull; Brand</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-4 gap-x-6 pt-2">
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">Toyota OneTech</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">McAfee</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">Eli Lilly</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">ConvaTec</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">National Grid</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">Alltold AI</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">Dove</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">YouTube B2B</div>
+              <div class="font-serif text-xl sm:text-2xl text-ink border-b hairline-light pb-2">evian</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         B-SIDE: MUSICAL ARCHIVE & HISTORY — COURTSHIP RITUAL (DARK VINYL)
+         ===================================================================== -->
+    <section id="music" class="b-side-grain bg-vinyl text-cream py-24 sm:py-32 px-5 sm:px-8 border-t border-vinylBorder">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <!-- B-Side Header -->
+        <div class="reveal">
+          <div class="flex flex-wrap items-center gap-3 mb-5">
+            <span class="inline-block w-8 h-px bg-amberGold"></span>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberGold">
+              B-Side / Musical Archive &amp; History
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
+            <div class="lg:col-span-7">
+              <h2 class="font-serif text-5xl sm:text-6xl md:text-7xl leading-[0.98] text-cream">
+                Courtship Ritual &amp; The North Brooklyn Scene
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="text-base sm:text-lg leading-relaxed text-cream/75 font-light">
+                Alongside a career in digital product leadership, I spent the 2010s embedded in the North Brooklyn indie and dark-pop scene&mdash;most notably as half of the Brooklyn duo <strong class="text-cream font-normal">Courtship Ritual</strong> alongside <strong class="text-cream font-normal">Monica Salazar</strong>, releasing records on <strong class="text-cream font-normal">GODMODE</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Discography Switcher + Listening Deck -->
+        <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Discography Selector & Press Card -->
+          <div class="lg:col-span-5 space-y-4">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/50 mb-3">
+              Discography Liner Notes
+            </p>
+
+            <!-- Release 1: Pith (2014) -->
+            <button type="button" class="release-btn active w-full text-left p-5 rounded-2xl border border-amberGold/70 bg-vinylCard transition-all" data-release="pith">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[11px] text-amberGold uppercase tracking-widest">LP &bull; 2014 &bull; GODMODE</span>
+                  <h3 class="font-serif text-3xl text-cream mt-1">Pith</h3>
+                  <p class="text-xs text-cream/60 mt-1">Stereogum Album of the Week (July 2014)</p>
+                </div>
+                <div class="w-12 h-12 rounded-full vinyl-disc border border-cream/15 flex items-center justify-center shrink-0">
+                  <div class="w-3.5 h-3.5 rounded-full bg-amberGold/80"></div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Release 2: Chary (2017) -->
+            <button type="button" class="release-btn w-full text-left p-5 rounded-2xl border border-vinylBorder bg-vinylCard/50 hover:border-cream/30 transition-all" data-release="chary">
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[11px] text-cream/50 uppercase tracking-widest">EP &bull; Sept 2017 &bull; GODMODE</span>
+                  <h3 class="font-serif text-3xl text-cream mt-1">Chary</h3>
+                  <p class="text-xs text-cream/60 mt-1">5-Track Follow-Up EP &mdash; Nocturnal Art-Pop</p>
+                </div>
+                <div class="w-12 h-12 rounded-full vinyl-disc border border-cream/15 flex items-center justify-center shrink-0">
+                  <div class="w-3.5 h-3.5 rounded-full bg-cream/30"></div>
+                </div>
+              </div>
+            </button>
+
+            <!-- Press & Archive Link: Stereogum -->
+            <a href="https://stereogum.com/tag/courtship-ritual" target="_blank" rel="noopener noreferrer" class="group block p-5 rounded-2xl border border-vinylBorder bg-gradient-to-br from-vinylCard to-vinyl hover:border-amberGold/60 transition-all mt-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-amberGold">Press &amp; Archive</span>
+                <svg class="w-4 h-4 text-cream/50 group-hover:text-amberGold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                </svg>
+              </div>
+              <h4 class="font-serif text-2xl text-cream group-hover:text-amberGold transition-colors">
+                Stereogum: Courtship Ritual
+              </h4>
+              <p class="text-xs text-cream/60 mt-1.5 leading-relaxed">
+                Explore archival press coverage including the July 2014 <span class="text-cream/85 italic">Pith</span> Album of the Week feature, track premieres, and reviews.
+              </p>
+            </a>
+          </div>
+
+          <!-- Right: Active Release Liner Notes + B-Side Listening Deck -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl border border-vinylBorder bg-vinylCard">
+            <div id="release-detail-content">
+              <!-- Populated dynamically by JavaScript -->
+            </div>
+
+            <!-- B-Side Listening Deck -->
+            <div class="mt-8 pt-6 border-t hairline-dark">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-amberGold">B-Side Listening Deck</span>
+                <span class="font-mono text-[11px] text-cream/70">Now Playing: Courtship Ritual &mdash; Pith (LP, 2014 &middot; GODMODE)</span>
+              </div>
+
+              <!-- Working Spotify Embed Container -->
+              <div class="p-2 rounded-2xl bg-vinyl border border-vinylBorder overflow-hidden">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/0HDQ1MovzttjcIYS7SEdUP?utm_source=generator&si=a9044f32aa4d4bb7" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              </div>
+
+              <p class="font-mono text-[11px] text-cream/45 mt-3">
+                Full album stream via Spotify &bull; Courtship Ritual &mdash; <span class="italic">Pith</span> (GODMODE, 2014).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT & NEXT CHAPTER
+         ===================================================================== -->
+    <section id="contact" class="py-24 sm:py-28 px-5 sm:px-8 bg-paper text-ink border-t hairline-light">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left Column -->
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-terracotta mb-3">04 / Contact</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-5">
+              Let&rsquo;s build something cohesive.
+            </h2>
+            <p class="text-base leading-relaxed text-slateMuted mb-8">
+              Available for <strong class="text-ink font-medium">Program &amp; Project Management leadership</strong>, delivery consulting, and advisory engagements&mdash;as well as select creative collaborations.
+            </p>
+
+            <div class="space-y-4 pt-6 border-t hairline-light font-mono text-xs">
+              <div class="flex items-center justify-between py-1">
+                <span class="text-slateMuted uppercase tracking-wider">Location</span>
+                <span class="text-ink">New York Metro Area</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="text-slateMuted uppercase tracking-wider">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/jaredolmsted/" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-terracotta underline underline-offset-4 transition-colors">
+                  in/jaredolmsted &nearr;
+                </a>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="text-slateMuted uppercase tracking-wider">Stereogum Archive</span>
+                <a href="https://stereogum.com/tag/courtship-ritual" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-terracotta underline underline-offset-4 transition-colors">
+                  Courtship Ritual &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Validated Interactive Inquiry Form -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-paperAlt/60 border hairline-light">
+            <form id="contact-form" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted mb-2">Name *</label>
+                  <input type="text" id="contact-name" name="name" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-paper border hairline-light text-sm text-ink placeholder:text-slateMuted/50 focus:border-terracotta transition-colors" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted mb-2">Email *</label>
+                  <input type="email" id="contact-email" name="email" required placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-paper border hairline-light text-sm text-ink placeholder:text-slateMuted/50 focus:border-terracotta transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-type" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted mb-2">Inquiry Type</label>
+                <select id="contact-type" name="inquiryType" class="w-full px-4 py-3 rounded-xl bg-paper border hairline-light text-sm text-ink focus:border-terracotta transition-colors">
+                  <option value="Program / Project Management Role">Program / Project Management Role</option>
+                  <option value="Delivery Advisory & Consulting">Delivery Advisory &amp; Consulting</option>
+                  <option value="Music & Creative">Music &amp; Creative</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block font-mono text-[11px] uppercase tracking-wider text-slateMuted mb-2">Message *</label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Share a bit about the role, team, or initiative..." class="w-full px-4 py-3 rounded-xl bg-paper border hairline-light text-sm text-ink placeholder:text-slateMuted/50 focus:border-terracotta transition-colors resize-y"></textarea>
+              </div>
+
+              <p id="form-error" class="hidden text-xs font-mono text-terracotta" role="alert"></p>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <button type="submit" class="px-7 py-3.5 rounded-full bg-ink text-paper text-sm font-medium hover:bg-terracotta transition-colors">
+                  Send Inquiry
+                </button>
+                <span class="font-mono text-[11px] text-slateMuted">Typically responds within 1&ndash;2 business days.</span>
+              </div>
+            </form>
+
+            <!-- Inline Confirmation State -->
+            <div id="form-success" class="hidden py-10 text-center space-y-4">
+              <div class="w-12 h-12 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center mx-auto">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-3xl text-ink">Thank you for reaching out.</h3>
+              <p class="text-sm text-slateMuted max-w-md mx-auto">
+                Your inquiry has been received. I appreciate the note and will follow up shortly.
+              </p>
+              <button type="button" id="form-reset" class="mt-2 inline-block font-mono text-xs uppercase tracking-wider text-terracotta hover:underline">
+                Send another message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="py-10 px-5 sm:px-8 border-t hairline-light bg-paper text-slateMuted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+      <p>&copy; <span id="year"></span> Jared Olmsted. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#hero" class="hover:text-ink transition-colors">Top &uarr;</a>
+        <a href="https://www.linkedin.com/in/jaredolmsted/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+        <a href="https://stereogum.com/tag/courtship-ritual" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Stereogum</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE VANILLA JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    (function () {
+      // 1. Dynamic Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // 2. Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 3. Dynamic Navbar & Flip to B-Side / A-Side Toggle
+      const nav = document.getElementById('main-nav');
+      const navDot = document.getElementById('nav-dot');
+      const flipBtn = document.getElementById('flip-side-btn');
+      const flipLabel = document.getElementById('flip-side-label');
+      let isInBSide = false;
+
+      flipBtn.addEventListener('click', () => {
+        const targetId = isInBSide ? 'hero' : 'music';
+        document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+      });
+
+      function setNavTheme(isDark) {
+        isInBSide = isDark;
+        if (isDark) {
+          nav.classList.remove('nav-light');
+          nav.classList.add('nav-dark');
+          navDot.classList.remove('bg-terracotta');
+          navDot.classList.add('bg-amberGold');
+          flipLabel.textContent = 'Flip to A-Side';
+        } else {
+          nav.classList.remove('nav-dark');
+          nav.classList.add('nav-light');
+          navDot.classList.remove('bg-amberGold');
+          navDot.classList.add('bg-terracotta');
+          flipLabel.textContent = 'Flip to B-Side';
+        }
+      }
+
+      // 4. Scroll Spy & B-Side Theme Observer
+      const musicSection = document.getElementById('music');
+      const sections = ['practice', 'experience', 'music', 'contact'];
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const themeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            setNavTheme(entry.isIntersecting);
+          });
+        },
+        { rootMargin: '-10% 0px -75% 0px', threshold: 0 }
+      );
+      themeObserver.observe(musicSection);
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.section === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
+      );
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) sectionObserver.observe(el);
+      });
+
+      // 5. Scroll-Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach(el => revealObserver.observe(el));
+
+      // 6. Interactive Experience Accordion & Focus Filters
+      const expCards = document.querySelectorAll('.exp-card');
+      expCards.forEach(card => {
+        const toggleBtn = card.querySelector('.exp-toggle');
+        toggleBtn.addEventListener('click', () => {
+          const isOpen = card.classList.toggle('open');
+          toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      const filterBtns = document.querySelectorAll('.exp-filter');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'bg-ink', 'text-paper', 'border-ink');
+            b.classList.add('border-ink/20', 'text-ink/75');
+          });
+          btn.classList.add('active', 'bg-ink', 'text-paper', 'border-ink');
+          btn.classList.remove('border-ink/20', 'text-ink/75');
+
+          expCards.forEach(card => {
+            const cats = card.dataset.category.split(' ');
+            card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+          });
+        });
+      });
+
+      // 7. Interactive Courtship Ritual Discography Switcher
+      const releases = {
+        pith: {
+          tag: 'LP • JULY 2014 • GODMODE',
+          title: 'Pith',
+          subtitle: 'Stereogum Album of the Week (July 2014)',
+          notes:
+            'Minimalist, hushed, dark indie-pop with a dance-music undercurrent. Released on GODMODE in July 2014, Pith established Courtship Ritual’s nocturnal aesthetic—pairing taut basslines and shadowy electronic production with restrained, hypnotic hooks.',
+          highlights: [
+            { num: '01', name: '“Ancient Drip”', desc: 'Standout cut showcasing the duo’s minimalist dark-pop tension and pulsing low-end.' },
+            { num: '02', name: 'Stereogum Album of the Week', desc: 'Honored in July 2014 for its hushed atmosphere, rhythmic poise, and singular production.' },
+            { num: '03', name: 'GODMODE Release', desc: 'Written and produced by Jared Olmsted and Monica Salazar in North Brooklyn.' }
+          ]
+        },
+        chary: {
+          tag: 'EP • SEPTEMBER 2017 • GODMODE',
+          title: 'Chary',
+          subtitle: '5-Track Follow-Up EP',
+          notes:
+            'Released in September 2017 on GODMODE, the 5-track Chary EP expanded Courtship Ritual’s nocturnal electronic and art-pop palette—sharpening their rhythmic focus while deepening the mood and intimacy of their songwriting.',
+          highlights: [
+            { num: '01', name: '“Down Low” & “Blunt as Naive”', desc: 'Propulsive, darkly textured tracks balancing sharp grooves with candid vocal delivery.' },
+            { num: '02', name: '“28”', desc: 'Reflective, atmospheric centerpiece featured in indie press coverage.' },
+            { num: '03', name: '“Gris Gris”', desc: 'Hypnotic art-pop closer highlighting the duo’s evolved electronic production.' }
+          ]
+        }
+      };
+
+      const detailContainer = document.getElementById('release-detail-content');
+      const releaseBtns = document.querySelectorAll('.release-btn');
+
+      function renderRelease(key) {
+        const data = releases[key];
+        if (!data) return;
+
+        detailContainer.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs uppercase tracking-[0.18em] text-amberGold">${data.tag}</span>
+            <span class="font-mono text-[11px] text-cream/40">NORTH BROOKLYN, NY</span>
+          </div>
+          <h3 class="font-serif text-4xl sm:text-5xl text-cream">${data.title}</h3>
+          <p class="font-mono text-xs text-cream/65 mt-2">${data.subtitle}</p>
+          <p class="text-sm sm:text-base leading-relaxed text-cream/80 font-light mt-5">
+            ${data.notes}
+          </p>
+          <div class="mt-7 space-y-3">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-cream/45">Featured Tracks &amp; Liner Notes</p>
+            ${data.highlights
+              .map(
+                (item) => `
+                <div class="p-3.5 rounded-xl bg-vinyl/80 border border-vinylBorder flex items-start gap-4">
+                  <span class="font-mono text-xs text-amberGold pt-0.5">${item.num}</span>
+                  <div>
+                    <p class="text-sm font-medium text-cream">${item.name}</p>
+                    <p class="text-xs text-cream/60 mt-0.5 leading-relaxed">${item.desc}</p>
+                  </div>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        `;
+      }
+
+      releaseBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.release;
+          releaseBtns.forEach(b => {
+            b.classList.remove('active', 'border-amberGold/70', 'bg-vinylCard');
+            b.classList.add('border-vinylBorder', 'bg-vinylCard/50');
+          });
+          btn.classList.add('active', 'border-amberGold/70', 'bg-vinylCard');
+          btn.classList.remove('border-vinylBorder', 'bg-vinylCard/50');
+          renderRelease(key);
+        });
+      });
+
+      // Initialize default release
+      renderRelease('pith');
+
+      // 8. Contact Form Validation & Inline Confirmation
+      const form = document.getElementById('contact-form');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+      const formReset = document.getElementById('form-reset');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name || !email || !message) {
+          formError.textContent = 'Please complete your name, email, and message before sending.';
+          formError.classList.remove('hidden');
+          return;
+        }
+        if (!emailRegex.test(email)) {
+          formError.textContent = 'Please enter a valid email address.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        formError.classList.add('hidden');
+        form.classList.add('hidden');
+        formSuccess.classList.remove('hidden');
+      });
+
+      formReset.addEventListener('click', () => {
+        form.reset();
+        formSuccess.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
